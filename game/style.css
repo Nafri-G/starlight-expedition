@@ -1,0 +1,85 @@
+/* Umbra Telegraph — deep-space chart UI. Opaque panels, cream on ink,
+   cyan for live sensor signals, amber for route changes and warnings. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #05070f; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: #eef1f8;
+  display: flex; justify-content: center;
+}
+#app { width: 1280px; height: 480px; background: #0b1020; overflow: hidden;
+  display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+/* Header: 56px */
+#hud { height: 56px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; border-bottom: 1px solid #2a3358; background: #0e1430; flex: none; }
+.brand .title { font-size: 26px; font-weight: 800; letter-spacing: 3px; color: #f2e8d5; line-height: 1; }
+.brand .objective { font-size: 14px; color: #9aa5c4; margin-top: 4px; }
+.meters { display: flex; gap: 28px; }
+.meter { display: flex; align-items: baseline; gap: 8px; }
+.meter .label { font-size: 13px; letter-spacing: 2px; color: #9aa5c4; font-weight: 700; }
+.meter .value { font-size: 32px; font-weight: 800; color: #f2e8d5; line-height: 1; }
+.meter.warn .value { color: #f0a832; }
+.meter.bad .value { color: #ff6b5e; }
+
+/* Middle row: chart 860 + side 348 */
+#mid { flex: none; height: 396px; display: flex; gap: 24px; padding: 12px 24px 0; }
+#chartCol { width: 860px; flex: none; }
+#chartWrap { position: relative; width: 860px; height: 384px; }
+#chart { display: block; width: 860px; height: 384px; background: #070b18;
+  border: 1px solid #2a3358; border-radius: 6px; }
+#chart:focus-visible { outline: 3px solid #57d7e8; outline-offset: 2px; }
+
+/* Result banner sits low on the chart, never covering the whole map. */
+#banner { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: 700px; background: rgba(11, 16, 32, 0.94); border: 2px solid #f0a832;
+  border-radius: 8px; padding: 10px 18px; text-align: center; }
+#banner h2 { font-size: 30px; letter-spacing: 2px; color: #f2e8d5; }
+#banner p { font-size: 16px; color: #eef1f8; margin-top: 4px; }
+#banner.fail { border-color: #ff6b5e; }
+#banner.fail h2 { color: #ff6b5e; }
+
+/* Side panel */
+#side { width: 348px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+#preview { background: #121830; border: 1px solid #2a3358; border-radius: 6px; padding: 10px 12px; }
+.preview-title { font-size: 22px; font-weight: 800; color: #f2e8d5; }
+.preview-body { font-size: 15px; color: #eef1f8; margin-top: 4px; line-height: 1.35; min-height: 40px; }
+.preview-return { font-size: 14px; margin-top: 4px; color: #9aa5c4; min-height: 18px; }
+.preview-return.warn { color: #f0a832; font-weight: 700; }
+.preview-return.bad { color: #ff6b5e; font-weight: 700; }
+
+#actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#actions button, .siteBtn {
+  font-family: inherit; font-size: 15px; font-weight: 700; color: #eef1f8;
+  background: #1a2242; border: 1px solid #2a3358; border-radius: 5px;
+  padding: 7px 10px; cursor: pointer;
+}
+#actions button:hover:not(:disabled), .siteBtn:hover { border-color: #57d7e8; }
+#actions button:disabled { opacity: 0.38; cursor: default; }
+#actions button:focus-visible, .siteBtn:focus-visible { outline: 3px solid #57d7e8; outline-offset: 1px; }
+#actions button.primary { background: #23405e; border-color: #57d7e8; color: #d8f6fb; }
+#actions button.amber { background: #4a3410; border-color: #f0a832; color: #ffe1a8; }
+#actions button.armed { background: #6b3a12; border-color: #f0a832; color: #fff; }
+
+#logWrap { flex: 1; min-height: 0; background: #121830; border: 1px solid #2a3358;
+  border-radius: 6px; padding: 8px 12px; overflow: hidden; }
+.log-title { font-size: 12px; letter-spacing: 2px; color: #9aa5c4; font-weight: 700; }
+.pinned { font-size: 16px; line-height: 1.3; color: #d8f6fb; margin-top: 6px;
+  border-left: 3px solid #57d7e8; padding-left: 8px; min-height: 40px; }
+.pinned .effect { display: block; color: #f0a832; font-size: 15px; margin-top: 2px; }
+#log { list-style: none; margin-top: 6px; }
+#log li { font-size: 14px; color: #c6cede; line-height: 1.3; padding: 3px 0 3px 8px;
+  border-left: 3px solid #2a3358; }
+#log li b { color: #f2e8d5; }
+
+#message { font-size: 15px; color: #f0a832; min-height: 20px; line-height: 1.3; }
+
+/* Footer controls strip: 28px */
+#controls { height: 28px; flex: none; display: flex; align-items: center; gap: 16px;
+  padding: 0 24px; font-size: 13px; color: #9aa5c4; }
+.sites { display: flex; align-items: center; gap: 5px; }
+.sites-label { font-weight: 700; color: #9aa5c4; }
+.siteBtn { font-size: 13px; padding: 2px 8px; }
+.siteBtn[aria-pressed="true"] { border-color: #f0a832; color: #ffe1a8; }
+.keys { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

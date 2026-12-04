@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbra Telegraph — Follow the Eclipse Route</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="title">UMBRA TELEGRAPH</div>
+      <div class="objective" id="objective">Recover 3 seals · Transmit at Harbor</div>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="label">FUEL</span><span class="value" id="fuel">42</span></div>
+      <div class="meter"><span class="label">TIME</span><span class="value" id="time">96s</span></div>
+      <div class="meter"><span class="label">SEALS</span><span class="value" id="seals">0/3</span></div>
+    </div>
+  </header>
+
+  <div id="mid">
+    <section id="chartCol">
+      <div id="chartWrap">
+        <canvas id="chart" width="860" height="384" tabindex="0"
+          aria-label="Star chart of the Umbra system. Use the site buttons below or click a named site."></canvas>
+        <div id="banner" class="hidden" role="status"></div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="preview" aria-live="polite">
+        <div class="preview-title" id="previewTitle">Harbor — start</div>
+        <div class="preview-body" id="previewBody">Pick a named site on the chart, or Tab to a site button below.</div>
+        <div class="preview-return" id="previewReturn"></div>
+      </div>
+      <div id="actions">
+        <button id="btnLaunch" class="primary" disabled>Launch · Space</button>
+        <button id="btnScan" disabled>Scan · E</button>
+        <button id="btnWait" disabled>Wait for shadow · W</button>
+        <button id="btnTransmit" class="amber" disabled>Transmit · Enter</button>
+        <button id="btnTow" class="hidden" disabled>Tow to Harbor · 18s</button>
+        <button id="btnEnd">End expedition</button>
+        <button id="btnRestart">Restart · R</button>
+      </div>
+      <div id="logWrap">
+        <div class="log-title">EXPEDITION LOG</div>
+        <div id="pinned" class="pinned">No findings yet. Fly to Milkglass or Kiln — their shadows are always open.</div>
+        <ul id="log"></ul>
+      </div>
+      <div id="message" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <footer id="controls">
+    <div class="sites" role="group" aria-label="Sites">
+      <span class="sites-label">Sites:</span>
+      <button class="siteBtn" data-site="H">Harbor</button>
+      <button class="siteBtn" data-site="A">Milkglass</button>
+      <button class="siteBtn" data-site="C">Kiln</button>
+      <button class="siteBtn" data-site="B">Sable</button>
+      <button class="siteBtn" data-site="D">Lantern</button>
+      <button class="siteBtn" data-site="T">Far Umbra</button>
+    </div>
+    <div class="keys">Click a site to preview · Space launch · E scan · W wait for shadow · Enter transmit · R restart</div>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
