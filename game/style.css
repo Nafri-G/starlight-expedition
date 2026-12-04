@@ -31,12 +31,13 @@ body {
   border: 1px solid #2a3358; border-radius: 6px; }
 #chart:focus-visible { outline: 3px solid #57d7e8; outline-offset: 2px; }
 
-/* Result banner sits low on the chart, never covering the whole map. */
-#banner { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
-  width: 700px; background: rgba(11, 16, 32, 0.94); border: 2px solid #f0a832;
+/* Result banner sits mid-left on the chart, over empty space and lane
+   ends — never over a planet disk or a site label. */
+#banner { position: absolute; left: 24px; top: 222px;
+  width: 420px; background: rgba(11, 16, 32, 0.94); border: 2px solid #f0a832;
   border-radius: 8px; padding: 10px 18px; text-align: center; }
 #banner h2 { font-size: 30px; letter-spacing: 2px; color: #f2e8d5; }
-#banner p { font-size: 16px; color: #eef1f8; margin-top: 4px; }
+#banner p { font-size: 14px; color: #eef1f8; margin-top: 4px; white-space: nowrap; }
 #banner.fail { border-color: #ff6b5e; }
 #banner.fail h2 { color: #ff6b5e; }
 
@@ -51,9 +52,9 @@ body {
 
 #actions { display: flex; flex-wrap: wrap; gap: 6px; }
 #actions button, .siteBtn {
-  font-family: inherit; font-size: 15px; font-weight: 700; color: #eef1f8;
+  font-family: inherit; font-size: 14px; font-weight: 700; color: #eef1f8;
   background: #1a2242; border: 1px solid #2a3358; border-radius: 5px;
-  padding: 7px 10px; cursor: pointer;
+  padding: 6px 8px; cursor: pointer;
 }
 #actions button:hover:not(:disabled), .siteBtn:hover { border-color: #57d7e8; }
 #actions button:disabled { opacity: 0.38; cursor: default; }
@@ -63,14 +64,15 @@ body {
 #actions button.armed { background: #6b3a12; border-color: #f0a832; color: #fff; }
 
 #logWrap { flex: 1; min-height: 0; background: #121830; border: 1px solid #2a3358;
-  border-radius: 6px; padding: 8px 12px; overflow: hidden; }
+  border-radius: 6px; padding: 6px 12px; overflow: hidden; }
 .log-title { font-size: 12px; letter-spacing: 2px; color: #9aa5c4; font-weight: 700; }
-.pinned { font-size: 16px; line-height: 1.3; color: #d8f6fb; margin-top: 6px;
+.pinned { font-size: 15px; line-height: 1.25; color: #d8f6fb; margin-top: 4px;
   border-left: 3px solid #57d7e8; padding-left: 8px; min-height: 40px; }
-.pinned .effect { display: block; color: #f0a832; font-size: 15px; margin-top: 2px; }
-#log { list-style: none; margin-top: 6px; }
-#log li { font-size: 14px; color: #c6cede; line-height: 1.3; padding: 3px 0 3px 8px;
-  border-left: 3px solid #2a3358; }
+.pinned .effect { display: block; color: #f0a832; font-size: 14px; margin-top: 2px; }
+#log { list-style: none; margin-top: 4px; }
+#log li { font-size: 13px; color: #c6cede; line-height: 1.25; padding: 2px 0 2px 8px;
+  border-left: 3px solid #2a3358; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
 #log li b { color: #f2e8d5; }
 
 #message { font-size: 15px; color: #f0a832; min-height: 20px; line-height: 1.3; }

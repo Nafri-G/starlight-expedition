@@ -259,6 +259,7 @@ export function drawShip(ctx, state, view) {
   ctx.save();
   ctx.translate(pos.x, pos.y);
   ctx.rotate(angle);
+  ctx.scale(1.25, 1.25);
   if (view.thrust > 0) {
     const plume = 26 + view.thrust * 22;
     const g = ctx.createLinearGradient(-14, 0, -14 - plume, 0);

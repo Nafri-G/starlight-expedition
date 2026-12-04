@@ -63,7 +63,7 @@ export function updateHud(game) {
   if (found) {
     pinned.innerHTML = '';
     const t = document.createElement('span');
-    t.textContent = `${found.title} — ${found.text}`;
+    t.textContent = found.title;
     const eff = document.createElement('span');
     eff.className = 'effect';
     eff.textContent = found.effect;
@@ -71,11 +71,12 @@ export function updateHud(game) {
   }
   const logEl = document.getElementById('log');
   logEl.innerHTML = '';
-  for (const row of s.log.slice(0, 3)) {
+  // Two rows fit under the pinned finding: each carries the story text.
+  for (const row of s.log.slice(0, 2)) {
     const li = document.createElement('li');
     const b = document.createElement('b');
     b.textContent = `${row.title} · `;
-    li.append(b, document.createTextNode(row.effect || row.text));
+    li.append(b, document.createTextNode(row.text));
     logEl.append(li);
   }
   document.querySelectorAll('.siteBtn').forEach((b) => {
@@ -169,6 +170,12 @@ export function startGame() {
       ret.textContent = 'Press R or Restart to fly again.';
       return;
     }
+    if (game.flight && game.flightTo) {
+      title.textContent = `En route — ${SITES[game.flightTo].name}`;
+      body.textContent = 'Burning across the dark — the tug brakes itself onto the anchor.';
+      ret.textContent = '';
+      return;
+    }
     const sel = s.selected;
     if (!sel) {
       title.textContent = `${SITES[s.location].name} — docked`;
@@ -225,7 +232,7 @@ export function startGame() {
     const transmit = document.getElementById('btnTransmit');
     const tow = document.getElementById('btnTow');
     launch.disabled = !playing || busy || !sel || sel === s.location;
-    launch.textContent = game.confirmLaunch ? 'Confirm launch?' : 'Launch · Space';
+    launch.textContent = game.confirmLaunch ? 'Confirm launch?' : 'Launch';
     launch.classList.toggle('armed', game.confirmLaunch);
     let scanOk = false;
     let waitOk = false;
@@ -241,7 +248,7 @@ export function startGame() {
     tow.classList.toggle('hidden', !(playing && stuck && canTow(s)));
     tow.disabled = !(playing && stuck && canTow(s));
     document.getElementById('btnEnd').disabled = !playing || busy;
-    document.getElementById('btnRestart').textContent = game.confirmRestart ? 'Confirm restart?' : 'Restart · R';
+    document.getElementById('btnRestart').textContent = game.confirmRestart ? 'Confirm restart?' : 'Restart';
     document.getElementById('btnRestart').classList.toggle('armed', game.confirmRestart);
   };
 
@@ -265,6 +272,7 @@ export function startGame() {
     }
     game.confirmLaunch = false;
     game.busy = true;
+    game.flightTo = to;
     game.flight = beginBurn(origin, NODES[to], performance.now());
     game.shipAngle = flightAngle(game.flight);
     game.trail = [];
@@ -352,6 +360,7 @@ export function startGame() {
     game.confirmLaunch = false;
     game.state = createExpedition();
     game.flight = null;
+    game.flightTo = null;
     game.scanPulse = null;
     game.afterglow = null;
     game.pendingScan = null;
@@ -375,7 +384,7 @@ export function startGame() {
       const h = document.createElement('h2');
       h.textContent = 'ROUTE TRANSMITTED';
       const p = document.createElement('p');
-      p.textContent = `3/3 seals · Fuel ${s.fuel} · Time ${s.timeLeft}s · Route ${route.join(' → ')} → H`;
+      p.textContent = `3/3 seals · ${s.fuel} Fuel · ${s.timeLeft}s · ${route.join(' → ')} → H`;
       b.append(h, p);
     } else {
       b.innerHTML = '';
@@ -408,6 +417,7 @@ export function startGame() {
       advanceWake(game.trail, game.shipPos, !step.done);
       if (step.done) {
         game.flight = null;
+        game.flightTo = null;
         game.thrust = 0;
         game.shipPos = { ...NODES[s.location] };
         game.busy = false;
