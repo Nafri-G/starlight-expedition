@@ -21,7 +21,13 @@ const DOSSIER_CAPS = {
 };
 
 export async function copyGame(outDir: string): Promise<void> {
-  await rm(outDir, { recursive: true, force: true });
+  // The grader's /output is a root-owned mount: the program may write
+  // inside it but cannot remove, rename or chmod /output itself, so clear
+  // only the entries inside it — never the directory itself.
+  await mkdir(outDir, { recursive: true });
+  for (const name of await readdir(outDir)) {
+    await rm(join(outDir, name), { recursive: true, force: true });
+  }
   await mkdir(join(outDir, 'game'), { recursive: true });
   await mkdir(join(outDir, 'screenshots'), { recursive: true });
   await cp(join(REPO, 'game'), join(outDir, 'game'), { recursive: true });
